@@ -143,6 +143,20 @@ val newXInlineDownloadButtonPatch =
                         order = 150,
                         defaultValue = true,
                     )
+                    // Tap sends the post link to an external app (e.g. YTDLnis); long press
+                    // keeps the built-in downloader.
+                    toggle(
+                        id = "newx.content.inline_download.external_enabled",
+                        strings = settingStrings("piko_newx_inline_download_external_enabled"),
+                        order = 160,
+                        defaultValue = false,
+                    )
+                    input(
+                        id = "newx.content.inline_download.external_target",
+                        strings = settingStrings("piko_newx_inline_download_external_target"),
+                        order = 170,
+                        defaultValue = "com.deniscerri.ytdl",
+                    )
                     toggle(
                         id = "newx.content.media_picker_copy_link",
                         strings = settingStrings("piko_newx_media_picker_copy_link"),
