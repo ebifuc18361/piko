@@ -185,7 +185,6 @@
     <string name="piko_customise_story_timestamp">ストーリーの時刻表示をカスタマイズ</string>
     <string name="piko_customise_story_timestamp_desc">ストーリーに表示される投稿時刻をカスタマイズします</string>
     <string name="piko_customise_story_ring_size">ストーリー欄のアイコンのサイズをカスタマイズ</string>
-    <string name="piko_customise_story_ring_size_desc">ストーリー欄のアイコンのサイズをパーセントで変更します。（デフォルト値：100）</string>
     <string name="piko_disable_story_flipping">ストーリーの自動切り替えを無効化</string>
     <string name="piko_disable_story_flipping_desc">次のストーリーに自動で移動しないようにします</string>
     <string name="piko_loop_story">ストーリーをループ再生</string>
@@ -431,9 +430,7 @@
     <string name="piko_user_type_unverified">未認証のユーザー</string>
     <string name="piko_user_type_verified">認証済みのユーザー</string>
     <string name="piko_filter_story_minimum_item_count">ストーリー内の最小件数</string>
-    <string name="piko_filter_story_minimum_item_count_desc">指定した項目数未満のストーリーを非表示にします(デフォルト: 1)</string>
     <string name="piko_filter_story_maximum_item_count">ストーリー内の最大件数</string>
-    <string name="piko_filter_story_maximum_item_count_desc">指定した項目数を超えるストーリーを非表示にします(デフォルト: 9999)</string>
     <!-- Save Instants -->
     <string name="piko_instants_download">インスタントを保存</string>
     <string name="piko_instants_download_desc">一度だけ表示できるインスタントを閲覧時に保存し、あとで「保存したインスタントを表示」から再閲覧したりダウンロードしたりできます。</string>
