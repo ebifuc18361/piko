@@ -148,6 +148,12 @@ public final class InlineDownloadButton {
                 return true;
             }
 
+            // Tap hands the post link to the external downloader; long press keeps the
+            // built-in flow as a fallback.
+            if (!longPress && ExternalDownloadHandoff.isEnabled()) {
+                return ExternalDownloadHandoff.send(context, post);
+            }
+
             // Media parsing and storage IPC run off the UI thread; the picker and result
             // toasts are posted back. The event is still consumed synchronously so the
             // native share handler does not run for the download action.
