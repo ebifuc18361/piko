@@ -15,6 +15,15 @@ public final class VideoFitOverride {
     private VideoFitOverride() {
     }
 
+    /** Returns 0 when {@link #apply} would swap this scale to Fit, otherwise the original inset. */
+    public static int coverInset(Object scale, int inset) {
+        try {
+            return apply(scale) != scale ? 0 : inset;
+        } catch (Throwable ignored) {
+            return inset;
+        }
+    }
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static Object apply(Object scale) {
         try {

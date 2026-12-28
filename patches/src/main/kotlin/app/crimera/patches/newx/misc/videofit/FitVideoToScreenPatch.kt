@@ -23,6 +23,16 @@ private object PlayerConfigurationToStringFingerprint : Fingerprint(
     strings = listOf("PlayerConfiguration(videoScale="),
 )
 
+// The immersive (tap-to-open) video screen picks its own scale before building the player
+// configuration: upright videos close to the screen shape get Zoom plus top/bottom insets.
+// The data class keeps its Kotlin toString label; its constructor is (bottomInset, scale, topInset).
+private object ImmersiveVideoCoverToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    strings = listOf("ImmersiveVideoCover(bottomInsetPx="),
+)
+
 @Suppress("unused")
 val newXFitVideoToScreenPatch =
     patch(
@@ -65,6 +75,31 @@ val newXFitVideoToScreenPatch =
                         invoke-static/range { p1 .. p1 }, $EXTENSION_DESCRIPTOR->apply(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object p1
                         check-cast p1, $scaleType
+                    """,
+                )
+            }
+
+            // Optional: older or newer releases may not have the immersive cover model.
+            ImmersiveVideoCoverToStringFingerprint.matchAllOrNull().orEmpty().singleOrNull()?.let { cover ->
+                val coverConstructors =
+                    cover.classDef.methods.filter { method ->
+                        method.name == "<init>" &&
+                            method.parameterTypes.map(CharSequence::toString) == listOf("I", scaleType, "I")
+                    }
+                if (coverConstructors.size != 1) {
+                    throw PatchException("NewX ImmersiveVideoCover constructor not found")
+                }
+                // Match the native non-Zoom result exactly: Fit with no cover insets.
+                coverConstructors.single().addInstructions(
+                    0,
+                    """
+                        invoke-static { p2, p1 }, $EXTENSION_DESCRIPTOR->coverInset(Ljava/lang/Object;I)I
+                        move-result p1
+                        invoke-static { p2, p3 }, $EXTENSION_DESCRIPTOR->coverInset(Ljava/lang/Object;I)I
+                        move-result p3
+                        invoke-static/range { p2 .. p2 }, $EXTENSION_DESCRIPTOR->apply(Ljava/lang/Object;)Ljava/lang/Object;
+                        move-result-object p2
+                        check-cast p2, $scaleType
                     """,
                 )
             }
