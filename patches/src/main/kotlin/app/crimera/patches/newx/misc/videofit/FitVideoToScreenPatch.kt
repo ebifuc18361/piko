@@ -37,7 +37,7 @@ val newXFitVideoToScreenPatch =
         newXToggle(
             id = "newx.post_actions_media.fit_video_to_screen",
             category = Categories.TIMELINE,
-            strings = settingStrings("piko_newx_fit_video_to_screen"),
+            strings = settingStrings("piko_newx_fit_video_to_screen_title", summary = "piko_newx_fit_video_to_screen_summary"),
             order = 102,
             defaultValue = true,
         )

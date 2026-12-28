@@ -144,13 +144,13 @@ val newXInlineDownloadButtonPatch =
                     // keeps the built-in downloader.
                     toggle(
                         id = "newx.content.inline_download.external_enabled",
-                        strings = settingStrings("piko_newx_inline_download_external_enabled"),
+                        strings = settingStrings("piko_newx_inline_download_external_enabled_title", summary = "piko_newx_inline_download_external_enabled_summary"),
                         order = 160,
                         defaultValue = false,
                     )
                     input(
                         id = "newx.content.inline_download.external_target",
-                        strings = settingStrings("piko_newx_inline_download_external_target"),
+                        strings = settingStrings("piko_newx_inline_download_external_target_title", summary = "piko_newx_inline_download_external_target_summary"),
                         order = 170,
                         defaultValue = "com.deniscerri.ytdl",
                     )
